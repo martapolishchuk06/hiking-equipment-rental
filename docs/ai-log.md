@@ -12,3 +12,12 @@ Never give an AI tool passwords, keys or other people's personal data.
 | **What I asked** | Shared the starter templates (`README.md`, `docs/1-requirements/README.md`, `docs/ai-log.md`) and the lab checklist; asked to translate and explain the task requirements in Ukrainian and create a step-by-step plan for modeling the TrailGear hiking equipment rental system. |
 | **What I accepted** | The step-by-step workflow, the two human roles (`Customer`, `Shop Assistant`), the external `Payment Provider` system, the 6 user-goal use cases, and the 8-step main scenario with extensions `4a`, `4b`, and `6a`, which I verified by rendering the `.svg` diagram in PlantUML and checking every point of the Lab 1 checklist. |
 | **What I rejected, and why** | Rejected an earlier version of the root `README.md` that replaced the starter's relative links (`docs/1-requirements/README.md`), and refined the rental lifecycle to start with `PendingPayment` so the 30-minute payment timeout (`BR-3`) is accurately modeled. |
+
+## Lab 2 — 2026-12-06
+
+| | |
+|---|---|
+| **Tool** | Gemini |
+| **What I asked** | Shared the Lab 2 starter `README.md` template and checklist; asked for a simpler explanation of how to write the Mermaid class diagram and ERD code, as well as the mapping rules for the TrailGear system. |
+| **What I accepted** | The domain classes (`Customer`, `ShopAssistant`, `EquipmentItem`, `Rental`, `RentalItem`, `Payment`, `RentalStatus`), their associations, the relational ERD with PK/FK/UK constraints, and the mapping table, which I verified against every point of the Lab 2 checklist and by rendering both Mermaid diagrams on GitHub. |
+| **What I rejected, and why** | Rejected storing derived attributes (`totalPrice`, `totalDeposit`) and replaced a composition line with a standard association after checking the Lab 2 checklist rules, and adjusted the ERD cardinality on `shop_assistants` to `|o--o{` to match `0..1`. |
