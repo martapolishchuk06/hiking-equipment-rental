@@ -1,15 +1,14 @@
-# Name of Your System
+# TrailGear — Hiking Equipment Rental
 
-_TODO: 3–5 sentences. What is the system? Who uses it? Which problem does it solve — how is this done today, and
-what goes wrong?_
+TrailGear is a web-based reservation system for a local hiking and camping gear rental shop. Customers use it to check real-time availability and reserve tents, backpacks, and sleeping bags for specific dates, while shop assistants manage gear inventory and issue or accept returned items. Today, reservations are taken by phone and written down in a paper notebook: double bookings happen on busy weekends, and customers often arrive only to find their gear is out of stock.
 
 | | |
 |---|---|
-| **Author** | _TODO: Surname Name, group_ |
-| **Roles** | _TODO: at least two human roles_ |
-| **Main use case** | _TODO: the use case that you specify in Lab 1 and build in Lab 5_ |
-| **Entity with a life cycle** | _TODO: its name and its states, e.g. Booking: Requested → Confirmed, Cancelled or Completed_ |
-| **External system** | _TODO: its name (in the code of Lab 5 it may be simulated)_ |
+| **Author** | Polishchuk Marta, IPZ-33 |
+| **Roles** | Customer, Shop Assistant |
+| **Main use case** | UC2 Reserve Equipment |
+| **Entity with a life cycle** | Rental: PendingPayment → Reserved → Active → Returned, Overdue or Cancelled |
+| **External system** | Payment Provider (handles online rental deposit payments and refunds) |
 
 ## Labs
 
@@ -25,12 +24,9 @@ How AI was used: [docs/ai-log.md](docs/ai-log.md).
 
 ## Business rules
 
-The rules of your subject area that the system must keep, whoever uses it. Write two in Lab 1; add a row whenever
-you find another one (a guard or a time event of your state machine in Lab 3 is a business rule too).
-
 | # | Rule |
 |---|---|
-| BR-1 | _TODO: e.g. A student has at most one active application — one that is Submitted or Accepted._ |
-| BR-2 | _TODO_ |
-
-<!-- Everything marked TODO is yours to replace. When a lab is finished, no TODO is left on its page. -->
+| **BR-1** | Each equipment item has a fixed number of available units in stock; a unit cannot be reserved for overlapping dates. |
+| **BR-2** | A customer can have at most 3 active or upcoming rentals (`PendingPayment`, `Reserved`, or `Active`) at the same time. |
+| **BR-3** | A reservation requires a deposit payment within 30 minutes; otherwise, it expires and is automatically cancelled. |
+| **BR-4** | A customer can cancel a reservation free of charge up to 24 hours before the rental start date. |
