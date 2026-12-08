@@ -30,3 +30,12 @@ Never give an AI tool passwords, keys or other people's personal data.
 | **What I asked** | Shared the Lab 3 template and checklist; asked for a step-by-step plan and clear rules to structure the sequence diagram, state machine, and state-event table for `UC2 Reserve Equipment` and `Rental`. |
 | **What I accepted** | The structural approach and Mermaid syntax templates for building the `UC2` sequence diagram, the 6-state `Rental` state machine, the state-event table layout, and the findings format, which I adapted to my domain and verified on GitHub. |
 | **What I rejected, and why** | Rejected sequence shortcuts without `200 OK` replies or skipping `Web App`, and added a self-transition on `Cancelled` for late payments (`F2`) to match the checklist. |
+
+## Lab 4 — 2026-12-08
+
+| | |
+|---|---|
+| **Tool** | Gemini |
+| **What I asked** | Shared the Lab 4 template, `workspace.dsl`, and checklist; asked for guidance on Structurizr DSL syntax and ADR structure to build the C4 diagrams and architecture decision for TrailGear. |
+| **What I accepted** | Explanations of Structurizr DSL syntax rules and the ADR-001 section structure, which I used to write the `workspace.dsl` code, render the views in Structurizr Playground, and export `context.svg` and `containers.svg`. |
+| **What I rejected, and why** | Rejected adding a separate Redis container to keep the 3 core containers from Lab 3 while enforcing concurrency and expiry rules inside PostgreSQL and FastAPI. |
