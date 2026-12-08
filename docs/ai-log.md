@@ -39,3 +39,12 @@ Never give an AI tool passwords, keys or other people's personal data.
 | **What I asked** | Shared the Lab 4 template, `workspace.dsl`, and checklist; asked for guidance on Structurizr DSL syntax and ADR structure to build the C4 diagrams and architecture decision for TrailGear. |
 | **What I accepted** | Explanations of Structurizr DSL syntax rules and the ADR-001 section structure, which I used to write the `workspace.dsl` code, render the views in Structurizr Playground, and export `context.svg` and `containers.svg`. |
 | **What I rejected, and why** | Rejected adding a separate Redis container to keep the 3 core containers from Lab 3 while enforcing concurrency and expiry rules inside PostgreSQL and FastAPI. |
+
+## Lab 5 — 2026-12-08
+
+| | |
+|---|---|
+| **Tool** | Gemini |
+| **What I asked** | Asked for explanations of FastAPI + SQLite setup, centralized state machine design, `pytest` structure, and the model-vs-code comparison table. |
+| **What I accepted** | Explanations of FastAPI routing, SQLite schema, `apply_transition` logic, and `pytest` patterns, which I used to write and verify the code and Lab 5 report. |
+| **What I rejected, and why** | Rejected a separate PostgreSQL server and real payment gateway integration, using SQLite and a simulated checkout URL so the app runs locally without extra setup. |
