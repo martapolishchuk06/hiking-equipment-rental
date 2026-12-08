@@ -1,30 +1,35 @@
-workspace "Name of Your System" "One sentence: what the system is for." {
+workspace "TrailGear" "Online hiking equipment rental and booking management system." {
 
     model {
-        roleOne = person "Role One" "What this person wants from the system"
-        roleTwo = person "Role Two" "What this person wants from the system"
+        customer = person "Customer" "Browses hiking gear, reserves equipment online, and tracks active or past rentals."
+        shopAssistant = person "Shop Assistant" "Issues reserved gear to customers, inspects returned equipment, and settles deposits or late fees."
 
-        yourSystem = softwareSystem "Name of Your System" "What the system does, in one sentence" {
-            webApp = container "Web App" "What the users see and do here" "HTML, JavaScript" "Browser"
-            api = container "API" "The business rules of the system" "Python"
-            database = container "Database" "What the system remembers" "SQLite" "Database"
+        trailGear = softwareSystem "TrailGear" "Manages hiking equipment inventory, online reservations, deposit holds, and rental lifecycle tracking." {
+            webApp = container "Web App" "Displays the equipment catalog, handles booking forms, redirects to deposit payment, and provides staff return views." "HTML, CSS, JavaScript" "Browser"
+            api = container "API" "Enforces booking rules (3-rental limit, stock availability, 30-minute hold expiration) and processes payment webhooks." "Python (FastAPI)"
+            database = container "Database" "Stores customers, shop assistants, equipment inventory, rentals, rental items, and confirmed deposit payments." "PostgreSQL" "Database"
         }
 
-        externalSystem = softwareSystem "External System" "What it does for your system" "External"
+        paymentProvider = softwareSystem "Payment Provider" "Processes online security deposit payments, sends webhook confirmations, and executes refunds." "External"
 
-        roleOne -> webApp "Does something with"
-        roleTwo -> webApp "Does something else with"
-        webApp -> api "Calls" "JSON/HTTP"
-        api -> database "Reads and writes" "SQL"
-        api -> externalSystem "Sends something through" "HTTPS"
+        # Person to container relationships
+        customer -> webApp "Browses gear, submits bookings, and views rental status using"
+        customer -> paymentProvider "Enters payment details to pay security deposits on"
+        shopAssistant -> webApp "Issues reserved equipment and records gear returns using"
+
+        # Container to container and external system relationships
+        webApp -> api "Sends booking, status, and return requests to" "JSON/HTTPS"
+        api -> database "Reads availability and writes rentals, items, and payments in" "SQL"
+        api -> paymentProvider "Creates deposit payment sessions and requests refunds via" "JSON/HTTPS"
+        paymentProvider -> api "Delivers asynchronous payment outcome notifications to" "Webhook / HTTPS"
     }
 
     views {
-        systemContext yourSystem "context" {
+        systemContext trailGear "context" {
             include *
             autolayout tb
         }
-        container yourSystem "containers" {
+        container trailGear "containers" {
             include *
             autolayout tb
         }
